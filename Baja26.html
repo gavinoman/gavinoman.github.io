@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!--
+  PROJECT PAGE TEMPLATE
+  1. Copy this file and rename it (e.g. baja-electrical.html).
+  2. Edit the <title>, the title/subtitle/dates in <header class="project-head">, and the content in <article>.
+  3. Search for "EDIT" to find the spots that need changing.
+  4. Link to it from a card in index.html:  <a href="baja-electrical.html">...</a>
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDIT: page title shown in the browser tab -->
+  <title>Baja 26 Electrical System – Gavin Wall</title>
+  <meta name="description" content="EDIT: one-sentence summary of the project.">
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --card: #fff;
+      --border: #ddd;
+      --text: #222;
+      --muted: #555;
+      --faint: #777;
+      --link: #0066cc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.125rem; /* Times runs small, so bump it up a touch */
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--link); }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .topbar a { text-decoration: none; font-weight: 500; }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .topbar .home { color: var(--text); font-weight: 700; }
+
+    /* ---------- Title block ---------- */
+    .project-head h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+    .project-head .subtitle { margin: 0.5rem 0 0; font-size: 1.15rem; color: var(--muted); }
+    .project-head .dates { margin: 0.5rem 0 0; color: var(--faint); font-size: 0.9rem; font-style: italic; }
+    .tags { margin: 0.75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tags li {
+      background: #e8e8e8;
+      color: #444;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* ---------- Content ---------- */
+    article {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    article h2 { margin: 2rem 0 0.5rem; font-size: 1.4rem; }
+    article h2:first-child { margin-top: 0; }
+    article h3 { margin: 1.5rem 0 0.4rem; font-size: 1.1rem; }
+    article p, article ul, article ol { margin: 0.75rem 0; }
+
+    /* =========================================================
+       CONTENT BLOCKS: edit these classes to restyle every block
+       ========================================================= */
+
+    /* TEXT BLOCK: <div class="text-block"> ... </div> */
+    .text-block {
+      margin: 1.25rem 0;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .text-block p, .text-block ul, .text-block ol { margin: 0.75rem 0; }
+
+    /* PHOTO BLOCK: <figure class="photo-block"><img><figcaption></figure> */
+    .photo-block {
+      margin: 1.5rem 0;
+    }
+    .photo-block img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .photo-block figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--faint);
+      text-align: center;
+    }
+
+    /* PHOTO ROW: put several photo-blocks side by side (stacks on phones) */
+    .photo-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .photo-row .photo-block { margin: 0; }
+
+    /* Responsive 16:9 YouTube embed */
+    .video {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      margin: 1.5rem 0 0.4rem;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #000;
+    }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-caption { margin: 0 0 1.5rem; font-size: 0.9rem; color: var(--faint); text-align: center; }
+
+    /* ---------- Footer ---------- */
+    .page-nav { margin-top: 2rem; display: flex; justify-content: space-between; }
+    footer { margin-top: 2rem; color: #888; font-size: 0.9rem; text-align: center; }
+
+    @media (max-width: 480px) {
+      .project-head h1 { font-size: 1.6rem; }
+      article { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Top bar: home + contact ===== -->
+  <nav class="topbar">
+    <a class="home" href="index.html">&larr; Back</a>
+    <div class="links">
+      <a href="index.html">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="mailto:gmanwall@outlook.com">Contact</a>
+      <a href="https://github.com/gavinoman">GitHub</a>
+    </div>
+  </nav>
+
+  <!-- ===== Title, short description, dates, tags ===== -->
+  <header class="project-head">
+    <!-- EDIT -->
+    <h1>Queen's Baja SAE 2026 Electrical System</h1>
+    <p class="subtitle">During the 2026 Baja SAE season, I was electrical lead of the Queen's Baja team. During that time, myself and my subteam worked on numerous sensor & PCB projects including accelerometers, a digital dash, a data logger, and a temperature sensor.</p>
+    <p class="dates">May 2025 – Sept 2026</p>
+    <ul class="tags">
+      <li>Electrical Design</li>
+      <li>Team Leadership</li>
+      <li>Procurement</li>
+      <li>CAD</li>
+      <li>C programming</li>
+    </ul>
+  </header>
+
+  <!-- ===== Main content. Delete or reorder any block below. ===== -->
+  <article>
+
+    <!--
+      Stack these blocks in any order, and copy/paste/delete freely:
+        - text-block : paragraphs, lists, optional <h2>/<h3> headings
+        - photo-block: one image with a caption (images go in the images/ folder)
+        - photo-row  : several photo-blocks side by side
+        - video      : YouTube embed
+    -->
+
+    <div class="text-block">
+      <p>The 2026 season was divided into three distinct phases, from September 2025 until January 2026 was the 
+       design phase, where all of our PCBs were designed. From January until the end of May was the manufacturing &
+       programming phase, and then from May until September 2026 was the competition season. This was where the team attended
+       three SAE races against hundreds of other teams, taking 13th place overall.
+      </p>
+    </div>
+
+    <figure class="photo-block">
+      <img src="images/baja26_1.jpg" alt="EDIT: describe the photo for screen readers">
+      <figcaption>The 26 Baja going over a jump in Oregon, May 2026.</figcaption>
+    </figure>
+
+    <div class="text-block">
+      <h2>Design</h2>
+      <p>During the design phase, the electrical team had 15 members working on 6 distinct PCB designs. The senior
+        subteam members took on juinor members as shadows for their projects, giving them an opportunity to learn while
+        the senior was ultimately in charge. These PCBs all used an stm32 as their microcontroller, and they communicated
+        VIA CANBUS twisted pair wires running throughout the car. The six PCBs were:
+      </p>
+      <ul>
+        <li><b>Accelerometer:</b> Using an STM LSM chip to measure acceleration on the vehicle's uprights.</li>
+        <li><b>Data logger, RPM, & GPS:</b> Recording CANBUS messages to an SD card, also featured connections
+           for 4 hall switches to measure engine and wheel RPM for transmission tuning. This board also had a 
+           GPS to accurately measure speed without tire slip causing error.</li>
+        <li><b>Digital dash:</b> This board recieved CANBUS messages and displayed speed, engine RPM, belt temperature, and a driver stint timer.
+        The board also took button inputs from the steering wheel to cycle through screens, brightness, and resetting the timer. Also on the wheel had
+      4 LEDs to show the driver which page they were on. </li>
+      <li><b>Temperature & ECVT prototype:</b> This board had connections for an IR temperature sensor aimed at the belt. This </li>
+      </ul>
+    </div>
+
+    <div class="photo-row">
+      <figure class="photo-block">
+        <img src="images/baja.jpg" alt="EDIT: photo 1">
+        <figcaption>EDIT: caption 1</figcaption>
+      </figure>
+      <figure class="photo-block">
+        <img src="images/baja.jpg" alt="EDIT: photo 2">
+        <figcaption>EDIT: caption 2</figcaption>
+      </figure>
+    </div>
+
+    <!--
+      YouTube embed. Replace VIDEO_ID with the part after "v=" in the video URL,
+      e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  dQw4w9WgXcQ
+      (youtube-nocookie.com avoids tracking cookies until the video is played.)
+    -->
+    <div class="video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+        title="EDIT: video title"
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+    <p class="video-caption">EDIT: what the video shows.</p>
+
+    <div class="text-block">
+      <p>EDIT: wrap up with challenges, results, or what you learned.</p>
+    </div>
+
+  </article>
+
+  <div class="page-nav">
+    <a href="index.html">&larr; Back to all projects</a>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a>
+  </div>
+
+  <footer>
+    2026 Gavin Wall
+  </footer>
+
+</body>
+</html>

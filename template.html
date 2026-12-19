@@ -27,7 +27,8 @@
     * { box-sizing: border-box; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.125rem; /* Times runs small, so bump it up a touch */
       max-width: 900px;
       margin: 0 auto;
       padding: 0 1rem 2rem;
@@ -78,19 +79,45 @@
     article h3 { margin: 1.5rem 0 0.4rem; font-size: 1.1rem; }
     article p, article ul, article ol { margin: 0.75rem 0; }
 
-    /* Photos: <figure><img><figcaption></figure> */
-    figure { margin: 1.5rem 0; }
-    figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
-    figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: var(--faint); text-align: center; }
+    /* =========================================================
+       CONTENT BLOCKS: edit these classes to restyle every block
+       ========================================================= */
 
-    /* Side-by-side photos: wrap several <figure>s in <div class="gallery"> */
-    .gallery {
+    /* TEXT BLOCK: <div class="text-block"> ... </div> */
+    .text-block {
+      margin: 1.25rem 0;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .text-block p, .text-block ul, .text-block ol { margin: 0.75rem 0; }
+
+    /* PHOTO BLOCK: <figure class="photo-block"><img><figcaption></figure> */
+    .photo-block {
+      margin: 1.5rem 0;
+    }
+    .photo-block img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .photo-block figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--faint);
+      text-align: center;
+    }
+
+    /* PHOTO ROW: put several photo-blocks side by side (stacks on phones) */
+    .photo-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
       margin: 1.5rem 0;
     }
-    .gallery figure { margin: 0; }
+    .photo-row .photo-block { margin: 0; }
 
     /* Responsive 16:9 YouTube embed */
     .video {
@@ -103,20 +130,6 @@
     }
     .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .video-caption { margin: 0 0 1.5rem; font-size: 0.9rem; color: var(--faint); text-align: center; }
-
-    /* Optional quick-facts box */
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.75rem 1.5rem;
-      margin: 1rem 0;
-      padding: 1rem;
-      background: var(--bg);
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-    .facts dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--faint); }
-    .facts dd { margin: 0; }
 
     /* ---------- Footer ---------- */
     .page-nav { margin-top: 2rem; display: flex; justify-content: space-between; }
@@ -157,46 +170,43 @@
   <!-- ===== Main content. Delete or reorder any block below. ===== -->
   <article>
 
-    <!-- Optional quick facts (role, team, tools). Delete if not needed. -->
-    <dl class="facts">
-      <div><dt>Role</dt><dd>Electrical lead</dd></div>
-      <div><dt>Team</dt><dd>Team of 12</dd></div>
-      <div><dt>Tools</dt><dd>KiCad, MATLAB, C</dd></div>
-    </dl>
+    <!--
+      Stack these blocks in any order, and copy/paste/delete freely:
+        - text-block : paragraphs, lists, optional <h2>/<h3> headings
+        - photo-block: one image with a caption (images go in the images/ folder)
+        - photo-row  : several photo-blocks side by side
+        - video      : YouTube embed
+    -->
 
-    <h2>Overview</h2>
-    <p>
-      What is the project, and what problem were you solving? Write a short paragraph
-      that someone with no context could follow.
-    </p>
+    <div class="text-block">
+      <p>EDIT: start telling the story of the project here.</p>
+    </div>
 
-    <!-- Single large photo. Put image files in the images/ folder. -->
-    <figure>
+    <figure class="photo-block">
       <img src="images/baja.jpg" alt="EDIT: describe the photo for screen readers">
       <figcaption>EDIT: caption for the photo.</figcaption>
     </figure>
 
-    <h2>What I Did</h2>
-    <p>Describe your contribution and the design process.</p>
-    <ul>
-      <li>Key task or decision one</li>
-      <li>Key task or decision two</li>
-      <li>Key task or decision three</li>
-    </ul>
+    <div class="text-block">
+      <h2>Optional heading</h2>
+      <p>Describe what you built and the design process.</p>
+      <ul>
+        <li>Key task or decision one</li>
+        <li>Key task or decision two</li>
+      </ul>
+    </div>
 
-    <!-- Side-by-side photos (stack automatically on phones). Add or remove figures freely. -->
-    <div class="gallery">
-      <figure>
+    <div class="photo-row">
+      <figure class="photo-block">
         <img src="images/baja.jpg" alt="EDIT: photo 1">
         <figcaption>EDIT: caption 1</figcaption>
       </figure>
-      <figure>
+      <figure class="photo-block">
         <img src="images/baja.jpg" alt="EDIT: photo 2">
         <figcaption>EDIT: caption 2</figcaption>
       </figure>
     </div>
 
-    <h2>Demo</h2>
     <!--
       YouTube embed. Replace VIDEO_ID with the part after "v=" in the video URL,
       e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  dQw4w9WgXcQ
@@ -212,16 +222,9 @@
     </div>
     <p class="video-caption">EDIT: what the video shows.</p>
 
-    <h2>Challenges &amp; Results</h2>
-    <h3>A problem I ran into</h3>
-    <p>What went wrong, and how you fixed it.</p>
-    <h3>Outcome</h3>
-    <p>What did it achieve? Numbers, results, or what you learned.</p>
-
-    <h2>Links</h2>
-    <ul>
-      <li><a href="https://github.com/gavinoman">Source code on GitHub</a></li>
-    </ul>
+    <div class="text-block">
+      <p>EDIT: wrap up with challenges, results, or what you learned.</p>
+    </div>
 
   </article>
 
